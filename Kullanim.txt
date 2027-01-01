@@ -1,0 +1,63 @@
+ÖĞRENCİ YÖNETİM SİSTEMİ
+Yazılım İnşası
+
+Windows’ta başlangıç
+--------------------
+Önce ZIP dosyasını bir klasöre çıkarın. Kaynak kodu derlemek için JDK 17
+veya daha yeni bir sürüm kullanın. Başka bir kütüphane gerekmez.
+
+Calistir.bat    Kendi kayıtlarınızı açar. İlk çalıştırmada liste boştur.
+Sunum.bat       Rapordaki örnek öğrencilerle açılır.
+
+İki başlatıcı da javac varsa beş Java dosyasını derleyip çalıştırır.
+Yalnızca Java 17 veya üzeri bir çalışma ortamı varsa hazır JAR açılır.
+JAR, paketle birlikte verilen sürümdür. Kaynak kodu değiştirirseniz
+değişiklikleri görmek için JDK ile tekrar derleyin.
+
+Terminalden çalıştırma
+----------------------
+Beş .java dosyasının bulunduğu klasörde Komut İstemi’ni açın.
+Türkçe karakterlerde sorun yaşarsanız önce chcp 65001 komutunu çalıştırın.
+
+    javac -encoding UTF-8 Main.java
+    java -cp . Main
+
+Hazır sürümü derlemeden açmak için şu komutu kullanabilirsiniz.
+
+    java -jar OgrenciYonetimSistemi.jar
+
+Sunumda izlenebilecek sıra
+--------------------------
+Her değeri yazdıktan sonra Enter tuşuna basın. Sunum.bat ile başlayın.
+
+1. Menüde 2’yi seçin. Elif, Mert ve Deniz’in kayıtlarını gösterin.
+2. 8’i seçip 24001 girin. Elif’in puanları 76 ve 48’dir. Veritabanı
+   finali henüz girilmediği için bu ders ortalamaya katılmaz. Ortalama 62’dir.
+3. 9’u seçip YI101 girin. Üç öğrenci dersi alıyor. İkisinin sonucu belli.
+   Ortalamaları 60, başarı oranı %50’dir.
+4. 7’yi seçin. Sırayla 24001, VT103, 2 ve 70 girin. Bu işlem Veritabanı
+   dersinin finalini kaydeder. Ders puanı 74 olur.
+5. 8’i seçip 24001 girin. Üç dersin ortalaması artık 66’dır.
+6. 0 ile çıkın. Sunum.bat dosyasını tekrar açıp 8 ve 24001 girin.
+   Programın yeni notu dosyadan okuduğunu gösterin.
+
+Kayıtlar
+--------
+Normal kullanımda ilk kayıttan sonra ana klasörde ogrenciler.txt oluşur.
+Sunum.bat, Ornek klasöründeki ogrenciler.txt dosyasını kullanır. Örnekte
+yaptığınız değişiklikler de saklanır. Sunumu baştan yapmak için ZIP’teki
+Ornek klasörünü yeni bir konuma çıkarıp orijinal örnekleri kullanabilirsiniz.
+Aynı kayıt dosyasını aynı anda yalnız bir programda açın.
+
+Öğrenci numarası yalnızca rakamlardan oluşur. Baştaki sıfırlar korunur.
+Sınıf için 1–99, notlar için 0–100 arasında tam sayı girin. Notu henüz
+bilmiyorsanız o sınava not girmeyin. Sıfır, ortalamaya katılan bir nottur.
+Dosyada alanlar noktalı virgülle ayrıldığı için metinlerde bu işareti kullanmayın.
+
+Kodda hangi bölüm nerede?
+-------------------------
+Main.java             Menü, klavye girişi ve ekrana yazdırma
+Ogrenci.java          Öğrenci bilgileri, ders listesi ve öğrenci ortalaması
+Ders.java             Vize, final, puan hesabı ve başarı durumu
+OgrenciYonetimi.java  Kayıt listesi, arama, silme ve sınıf istatistikleri
+DosyaIslemleri.java   UTF-8 metin dosyasını okuma ve kaydetme
